@@ -1,0 +1,129 @@
+{
+  "name": "baseline-inspector",
+  "displayName": "Baseline Inspector",
+  "description": "Real-time web feature compatibility using Baseline data",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "baseline",
+    "web platform",
+    "compatibility",
+    "browser support",
+    "css",
+    "html",
+    "javascript"
+  ],
+  "activationEvents": [
+    "onLanguage:html",
+    "onLanguage:css",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "baseline-inspector.analyzeFile",
+        "title": "Analyze Current File",
+        "category": "Baseline Inspector"
+      },
+      {
+        "command": "baseline-inspector.generateReport",
+        "title": "Generate Project Report",
+        "category": "Baseline Inspector"
+      },
+      {
+        "command": "baseline-inspector.refreshData",
+        "title": "Refresh Baseline Data",
+        "category": "Baseline Inspector"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "baseline-inspector.featuresView",
+          "name": "Baseline Features",
+          "when": "resourceExtname =~ /\\.(html|css|js|ts|jsx|tsx)$/"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Baseline Inspector",
+      "properties": {
+        "baselineInspector.enableInlineIndicators": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show baseline status indicators inline with code"
+        },
+        "baselineInspector.enableGutterIcons": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show baseline status icons in the editor gutter"
+        },
+        "baselineInspector.showOnlyLimited": {
+          "type": "boolean",
+          "default": false,
+          "description": "Only show indicators for features with limited browser support"
+        },
+        "baselineInspector.targetBrowsers": {
+          "type": "array",
+          "default": ["chrome >= 100", "firefox >= 100", "safari >= 15"],
+          "description": "Target browsers using browserslist format"
+        },
+        "baselineInspector.cacheTimeout": {
+          "type": "number",
+          "default": 3600000,
+          "description": "Cache timeout for baseline data in milliseconds (default: 1 hour)"
+        }
+      }
+    },
+    "colors": [
+      {
+        "id": "baselineInspector.widelySupported",
+        "description": "Color for widely supported features",
+        "defaults": {
+          "dark": "#10b981",
+          "light": "#059669"
+        }
+      },
+      {
+        "id": "baselineInspector.newlySupported",
+        "description": "Color for newly supported features",
+        "defaults": {
+          "dark": "#f59e0b",
+          "light": "#d97706"
+        }
+      },
+      {
+        "id": "baselineInspector.limitedSupport",
+        "description": "Color for features with limited support",
+        "defaults": {
+          "dark": "#ef4444",
+          "light": "#dc2626"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "18.x",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "web-features": "^0.8.0"
+  }
+}
